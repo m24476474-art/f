@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطبعة فيفو - أمدرمان | الحلول المتكاملة للطباعة والتصميم الرقمي</title>
+    <!-- Bootstrap 5.3 RTL CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060810;
+            --card-bg: rgba(13, 18, 30, 0.82);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-glow: #06b6d4;
+            --secondary-glow: #3b82f6;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        /* Pure CSS Modern Background Glows */
+        .bg-mesh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 20%, #0d1b2a 0%, #060810 70%);
+        }
+
+        .mesh-blob {
+            position: absolute;
+            filter: blur(90px);
+            opacity: 0.35;
+            border-radius: 50%;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 450px;
+            height: 450px;
+            background: #06b6d4;
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #3b82f6;
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        /* Glassmorphism Navigation */
+        .navbar {
+            background-color: rgba(6, 8, 16, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand, .nav-link {
+            color: var(--text-main) !important;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #22d3ee !important;
+        }
+
+        /* Logo Styling */
+        .brand-logo-img {
+            height: 42px;
+            width: 42px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #22d3ee;
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 190px 0 130px 0;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: relative;
+        }
+
+        .hero-glow::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            right: -30px;
+            bottom: -30px;
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            border-radius: 3rem;
+            z-index: -1;
+            filter: blur(50px);
+            opacity: 0.22;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 1.5rem 3.5rem rgba(6, 182, 212, 0.15);
+        }
+
+        /* Gallery Images Styling */
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);
+            border-color: #22d3ee;
+        }
+
+        /* Form Controls */
+        .form-control, .form-select {
+            background-color: rgba(13, 18, 30, 0.75);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 0.85rem;
+            padding: 0.85rem 1.1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(13, 18, 30, 0.95);
+            border-color: var(--primary-glow);
+            color: var(--text-main);
+            box-shadow: 0 0 0 0.25rem rgba(6, 182, 212, 0.25);
+        }
+
+        .form-select option {
+            background-color: #0d121e;
+            color: var(--text-main);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            background-color: #030407;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="100">
+
+    <!-- CSS Mesh Background Container -->
+    <div class="bg-mesh-container">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" href="#home">
+                <img src="https://i.ibb.co/NdVYR0cg/lol.jpg" alt="شعار مطبعة فيفو" class="brand-logo-img">
+                <span>مطبعة<span style="color: #22d3ee;">فيفو</span></span>
+                <small class="text-muted fs-6">| أمدرمان</small>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">خدماتنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">معرض الأعمال</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#calculator">حاسبة الأسعار والطلب</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">فرع أمدرمان</a></li>
+                    <li class="nav-item">
+                        <a href="#calculator" class="btn btn-info btn-sm px-4 rounded-pill fw-semibold shadow-sm text-dark" style="background-color: #22d3ee; border: none;">اطلب الآن</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <span class="badge bg-info bg-opacity-25 border border-info border-opacity-25 mb-3 px-3 py-2 rounded-pill fw-semibold" style="color: #22d3ee !important;">⚡ فرع أمدرمان - خدمات طباعة وتغليف متكاملة</span>
+                    <h1 class="display-3 fw-extrabold mb-3 lh-sm">مطبعة فيفو للطباعة والتصميم الشامل</h1>
+                    <p class="lead text-muted mb-4">شريكك الموثوق في أمدرمان لطباعة الكتب والملازم، كروت الأعمال، تصميم الهويات البصرية، الأختام، وعبوات التغليف التجاري بأعلى جودة وأسرع تنفيذ.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#calculator" class="btn btn-lg px-4 rounded-pill fw-bold text-dark shadow" style="background-color: #22d3ee;">بدء طلب طباعة جديد</a>
+                        <a href="#services" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold">استكشف الخدمات</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="hero-glow d-inline-block w-100">
+                        <img src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=600&q=80" alt="مطبعة فيفو أمدرمان" class="img-fluid rounded-4 shadow-lg w-100 position-relative z-1" style="max-height: 400px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h6 class="fw-bold text-uppercase tracking-wider" style="color: #22d3ee !important;">أقسام الإنتاج والخدمات</h6>
+                <h2 class="fw-bold display-6">حلول متكاملة تغطي كافة احتياجات نشاطك</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="bg-info bg-opacity-15 rounded-3 d-inline-flex p-3 fs-3 mb-3 border border-info border-opacity-25" style="color: #22d3ee !important;">
+                            <i class="bi bi-book-half"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-2">الملازم والكتب الأكاديمية</h3>
+                        <p class="text-muted mb-0">طباعة وتجليد حراري أو سلك فاخر للمناهج الدراسية، الملازم الجامعية، وكتب المؤلفين في أمدرمان.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="bg-info bg-opacity-15 rounded-3 d-inline-flex p-3 fs-3 mb-3 border border-info border-opacity-25" style="color: #22d3ee !important;">
+                            <i class="bi bi-card-heading"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-2">كروت الأعمال والهوية</h3>
+                        <p class="text-muted mb-0">بطاقات شخصية مميزة على ورق ثقيل 300غ مع تشطيبات سلوفان مطفي وبصمة بارزة تعكس احترافيتك.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="bg-info bg-opacity-15 rounded-3 d-inline-flex p-3 fs-3 mb-3 border border-info border-opacity-25" style="color: #22d3ee !important;">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-2">دعاية المحلات والشركات</h3>
+                        <p class="text-muted mb-0">فلايرات إعلانية، بوسترات، لوحات وبنرات فينيل مقاومة للعوامل الجوية وبجودة ألوان تخطف الأنظار.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="bg-info bg-opacity-15 rounded-3 d-inline-flex p-3 fs-3 mb-3 border border-info border-opacity-25" style="color: #22d3ee !important;">
+                            <i class="bi bi-palette-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-2">تصميم الهوية البصرية</h3>
+                        <p class="text-muted mb-0">تصميم الشعارات الاحترافية (Logos)، الدليل الإرشادي للعلامة التجارية، وتجهيز كافة مطبوعات الشركات بمعايير عالمية.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="bg-info bg-opacity-15 rounded-3 d-inline-flex p-3 fs-3 mb-3 border border-info border-opacity-25" style="color: #22d3ee !important;">
+                            <i class="bi bi-stamp"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-2">صناعة الأختام الفورية</h3>
+                        <p class="text-muted mb-0">حفر وتصنيع الأختام المكتبية، أختام الشركات والعيادات، الأختام الأوتوماتيكية، والأختام الرقمية بجودة عالية ودقة متناهية.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100">
+                        <div class="bg-info bg-opacity-15 rounded-3 d-inline-flex p-3 fs-3 mb-3 border border-info border-opacity-25" style="color: #22d3ee !important;">
+                            <i class="bi bi-bag-check-fill"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-white mb-2">التغليف والأكياس الورقية</h3>
+                        <p class="text-muted mb-0">طباعة الأكياس والعلب الورقية المخصصة للمتاجر، المطاعم، والمحلات التجارية بشعار هويتك لتعزيز قيمة منتجاتك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Organized Images) -->
+    <section id="gallery" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h6 class="fw-bold text-uppercase tracking-wider" style="color: #22d3ee !important;">معرض الأعمال والمنتجات</h6>
+                <h2 class="fw-bold display-6">جانب من جودة ومخرجات الطباعة في مطبعة فيفو</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/JWRsPsz0/z.jpg" alt="نموذج طباعة 1" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/8qjTvxq/uio.jpg" alt="نموذج طباعة 2" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/Df8tRRXd/vb.jpg" alt="نموذج طباعة 3" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/PzFFSMzR/m.jpg" alt="نموذج طباعة 4" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/r2C0CqH0/fire.jpg" alt="نموذج طباعة 5" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/whtMpLNR/10.jpg" alt="نموذج طباعة 6" class="gallery-img">
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-card p-2 h-100">
+                        <img src="https://i.ibb.co/Xrr6xR70/b.jpg" alt="نموذج طباعة 7" class="gallery-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Pricing Calculator & Order Form Section -->
+    <section id="calculator" class="py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center mb-5">
+                    <h6 class="fw-bold text-uppercase" style="color: #22d3ee !important;">حاسبة الأسعار التفاعلية</h6>
+                    <h2 class="fw-bold display-6">احسب تكلفتك وارفع ملفاتك فوراً</h2>
+                    <p class="text-muted">حدد تفاصيل الطلب، وشاهد السعر التقديري بالجنيه السوداني لتتمكن من إرسال طلبك فوراً.</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card p-4 p-md-5">
+                        <form id="print-order-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">نوع الخدمة / المطبوعة</label>
+                                    <select id="print-type" class="form-select" required>
+                                        <option value="cards">كروت شخصية (1000 كارت)</option>
+                                        <option value="flyers">فلايرات دعائية (A4)</option>
+                                        <option value="booklets">ملازم أو دفاتر (حتى 50 صفحة)</option>
+                                        <option value="banners">بنر إعلاني (للمتر المربع)</option>
+                                        <option value="branding">تصميم هوية بصرية متكاملة</option>
+                                        <option value="stamps">صناعة ختم مكتبي أوتوماتيك</option>
+                                        <option value="bags">أكياس أو علب ورقية للتغليف (500 قطعة)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">نوع الورق / الخامة / المواصفات</label>
+                                    <select id="paper-type" class="form-select" required>
+                                        <option value="couche300">كوشيه ثقيل 300 جرام</option>
+                                        <option value="couche150">كوشيه وسط 150 جرام</option>
+                                        <option value="normal">ورق عادي أبيض 80 جرام</option>
+                                        <option value="flex">فينيل / بنر إعلاني خارجي</option>
+                                        <option value="special">خامة خاصة / تغليف فاخر</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">الكمية المقدرة</label>
+                                    <input type="number" id="quantity" class="form-control" value="1000" min="1" step="1" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">نوع التشطيب</label>
+                                    <select id="finish-type" class="form-select">
+                                        <option value="none">بدون تشطيب إضافي</option>
+                                        <option value="matte">سلوفان مطفي فاخر</option>
+                                        <option value="glossy">سلوفان لامع</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted small">رفع ملف التصميم (إن وجد - PDF أو صور)</label>
+                                    <input type="file" id="design-file" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">الاسم الكريم</label>
+                                    <input type="text" id="client-name" class="form-control" placeholder="اسمك أو اسم المؤسسة" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small">رقم الهاتف / الواتساب</label>
+                                    <input type="text" id="client-phone" class="form-control" placeholder="0912345678" required>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <div class="p-3 mb-3 bg-info bg-opacity-10 border border-info border-opacity-25 rounded-3">
+                                        <span class="text-muted d-block small">التكلفة التقديرية التقريبية:</span>
+                                        <span id="total-price" class="fs-3 fw-bold" style="color: #22d3ee;">45,000 ج.س</span>
+                                    </div>
+                                    <button type="submit" class="btn btn-lg px-5 rounded-pill w-100 fw-bold text-dark shadow" style="background-color: #22d3ee;">تأكيد وإرسال الطلب إلى مطبعة فيفو</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center mb-5">
+                    <h6 class="fw-bold text-uppercase" style="color: #22d3ee !important;">موقعنا في أمدرمان</h6>
+                    <h2 class="fw-bold display-6">تواصل معنا وزر مقر المطبعة</h2>
+                    <p class="text-muted">يسعدنا استقبالكم في فرعنا بأمدرمان أو الإجابة على استفساراتكم عبر الهاتف والواتساب.</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="glass-card p-4 p-md-5 text-center">
+                        <div class="mb-4 text-muted">
+                            <p class="mb-2 fs-5"><i class="bi bi-geo-alt-fill ms-2" style="color: #22d3ee;"></i><strong>العنوان:</strong> أمدرمان، السودان</p>
+                            <!-- تم تعديل الرقم هنا ليصبح رابط واتساب مباشر قابل للضغط -->
+                            <p class="mb-0 fs-5"><i class="bi bi-whatsapp text-success ms-2"></i><strong><a href="https://wa.me/249912742184" target="_blank" class="text-white text-decoration-none">249912742184+</a> :</strong> متاحون طوال ساعات العمل لاستلام الملفات والطلبات</p>
+                        </div>
+                        
+                        <!-- Floating WhatsApp Button -->
+                        <a href="https://wa.me/249912742184" target="_blank" class="position-fixed bottom-0 start-0 m-4 text-white d-flex align-items-center justify-content-center shadow-lg" style="width: 60px; height: 60px; background-color: #25d366; border-radius: 50%; z-index: 1000; transition: transform 0.3s ease;" title="تواصل عبر الواتساب">
+                            <i class="bi bi-whatsapp fs-2"></i>
+                        </a>
+
+                        <div class="p-3 bg-info bg-opacity-10 border border-info border-opacity-25 rounded-3">
+                            <p class="text-white mb-0">💡 <strong>ملاحظة للعملاء:</strong> يمكنك إرسال ملفاتك الجاهزة للطباعة مباشرة عبر حاسبة الأسعار بالأعلى أو مراسلتنا عبر الواتساب لتأكيد المقاسات ومواعيد الاستلام الفوري.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2026 مطبعة فيفو - أمدرمان. جميع الحقوق محفوظة. صُمم بأحدث تقنيات HTML5 و Bootstrap 5</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript & Interactive Logic -->
+    <script>
+        const printTypeEl = document.getElementById('print-type');
+        const paperTypeEl = document.getElementById('paper-type');
+        const quantityEl = document.getElementById('quantity');
+        const finishTypeEl = document.getElementById('finish-type');
+        const totalPriceEl = document.getElementById('total-price');
+
+        function calculatePrice() {
+            let basePrice = 20000;
+            const type = printTypeEl.value;
+            const paper = paperTypeEl.value;
+            const qty = parseInt(quantityEl.value) || 100;
+            const finish = finishTypeEl.value;
+
+            if (type === 'cards') basePrice = 15000;
+            else if (type === 'flyers') basePrice = 25000;
+            else if (type === 'booklets') basePrice = 35000;
+            else if (type === 'banners') basePrice = 18000;
+            else if (type === 'branding') basePrice = 75000;
+            else if (type === 'stamps') basePrice = 12000;
+            else if (type === 'bags') basePrice = 50000;
+
+            let paperMultiplier = 1;
+            if (paper === 'couche300') paperMultiplier = 1.4;
+            if (paper === 'couche150') paperMultiplier = 1.2;
+            if (paper === 'flex') paperMultiplier = 1.5;
+            if (paper === 'special') paperMultiplier  = 1.8;
+
+            let finishAddon = 0;
+            if (finish === 'matte') finishAddon = 5000;
+            if (finish === 'glossy') finishAddon = 4000;
+
+            let calculated = (basePrice * paperMultiplier * (qty / 500)) + finishAddon;
+            totalPriceEl.innerText = Math.max(5000, Math.round(calculated)).toLocaleString() + ' ج.س';
+        }
+
+        [printTypeEl, paperTypeEl, quantityEl, finishTypeEl].forEach(element => {
+            element.addEventListener('input', calculatePrice);
+        });
+
+        document.getElementById('print-order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const clientName = document.getElementById('client-name').value;
+            alert(`🎉 أهلاً بك يا ${clientName}! تم استلام طلبك في مطبعة فيفو (أمدرمان) بنجاح. سيقوم فريق المبيعات بمراجعة الملف والاتصال بك فوراً لتأكيد موعد التسطيب والتسليم.`);
+            this.reset();
+            calculatePrice();
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            calculatePrice();
+        });
+    </script>
+</body>
+</html>
